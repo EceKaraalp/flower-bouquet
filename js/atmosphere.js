@@ -16,7 +16,8 @@ document.addEventListener("DOMContentLoaded", () => {
     Math.random() * (max - min) + min;
 
   // Küçük ışık parçacıkları
-  const particleCount = reducedMotion ? 12 : 26;
+  const isMobile = window.matchMedia("(max-width: 600px)").matches;
+  const particleCount = reducedMotion ? 8 : isMobile ? 10 : 26;
 
   for (let i = 0; i < particleCount; i++) {
     const particle = document.createElement("span");
@@ -41,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Ara sıra parlayan yıldızlar
-  const sparkleCount = reducedMotion ? 5 : 11;
+  const sparkleCount = reducedMotion ? 3 : isMobile ? 5 : 11;
 
   for (let i = 0; i < sparkleCount; i++) {
     const sparkle = document.createElement("span");
@@ -60,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Yavaşça süzülen gül yaprakları
   if (!reducedMotion) {
-    const petalCount = 5;
+    const petalCount = isMobile ? 2 : 5;
 
     for (let i = 0; i < petalCount; i++) {
       const petal = document.createElement("span");
