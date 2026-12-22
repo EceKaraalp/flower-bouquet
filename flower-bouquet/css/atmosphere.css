@@ -1,0 +1,201 @@
+
+/* ==================================
+   ELEGANT FLOWER ATMOSPHERE
+   ================================== */
+
+body {
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      rgba(83, 58, 77, 0.20),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 15% 85%,
+      rgba(52, 67, 63, 0.13),
+      transparent 45%
+    ),
+    #111018;
+}
+
+/* Efektlerin ana katmanı */
+#atmosphere {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  isolation: isolate;
+}
+
+.scene {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hafif ışık halesi */
+.ambient-glow {
+  position: absolute;
+  width: min(70vw, 650px);
+  height: min(70vw, 650px);
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(207, 177, 190, 0.09) 0%,
+    rgba(153, 119, 145, 0.035) 42%,
+    transparent 72%
+  );
+  filter: blur(22px);
+  animation: glowBreath 9s ease-in-out infinite alternate;
+}
+
+@keyframes glowBreath {
+  from {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+}
+
+/* Küçük ışık parçacıkları */
+.particle {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  left: var(--x);
+  top: var(--y);
+  border-radius: 50%;
+  background: var(--particle-color);
+  opacity: 0;
+  box-shadow: 0 0 8px var(--particle-color);
+  animation: particleFloat var(--duration) ease-in-out var(--delay) infinite;
+}
+
+@keyframes particleFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  25% {
+    opacity: var(--opacity);
+  }
+  75% {
+    opacity: var(--opacity);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), -100px, 0);
+  }
+}
+
+/* Dört köşeli minik yıldızlar */
+.sparkle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  opacity: 0;
+  background: #f5e9d7;
+  clip-path: polygon(
+    50% 0%,
+    61% 39%,
+    100% 50%,
+    61% 61%,
+    50% 100%,
+    39% 61%,
+    0% 50%,
+    39% 39%
+  );
+  filter: drop-shadow(0 0 5px rgba(255, 231, 207, 0.8));
+  animation: sparkleTwinkle var(--duration) ease-in-out var(--delay) infinite;
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  45%, 60% {
+    opacity: var(--opacity);
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+/* Uçuşan gül yaprakları */
+.floating-petal {
+  position: absolute;
+  top: -12%;
+  left: var(--x);
+  width: var(--width);
+  height: calc(var(--width) * 1.45);
+  border-radius: 80% 15% 75% 20%;
+  background: linear-gradient(
+    145deg,
+    #fffaf6 0%,
+    #e9d8dc 65%,
+    #c8aeb9 100%
+  );
+  opacity: 0;
+  box-shadow: 0 1px 8px rgba(255, 238, 240, 0.12);
+  animation: petalFall var(--duration) linear var(--delay) infinite;
+}
+
+.floating-petal::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 70%;
+  left: 50%;
+  top: 15%;
+  background: rgba(160, 124, 139, 0.25);
+  transform: rotate(-15deg);
+}
+
+@keyframes petalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(45px, 50vh, 0) rotate(150deg);
+  }
+  90% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-30px, 115vh, 0) rotate(320deg);
+  }
+}
+
+/* Hareket azaltma tercihi */
+@media (prefers-reduced-motion: reduce) {
+  .ambient-glow,
+  .particle,
+  .sparkle,
+  .floating-petal {
+    animation: none !important;
+  }
+
+  .particle {
+    opacity: 0.25;
+  }
+
+  .sparkle {
+    opacity: 0.35;
+  }
+
+  .floating-petal {
+    display: none;
+  }
+}
